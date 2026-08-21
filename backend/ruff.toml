@@ -1,0 +1,17 @@
+line-length = 90
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+ignore = [
+    "B008",  # FastAPI's Depends() in defaults is the documented pattern
+    "E501",  # long lines in docstrings/comments are fine
+    "UP042", # str+Enum keeps the members JSON-serialisable the way SQLAlchemy
+             # and Pydantic both expect; StrEnum changes repr behaviour
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["E402"]  # conftest sets env vars before importing the app
+
+[format]
+quote-style = "double"
